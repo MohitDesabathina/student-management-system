@@ -1,0 +1,8 @@
+student_number,full_name,email
+s9101,Valid Person,s9101@example.test
+,No Number,s9102@example.test
+s9103,,s9103@example.test
+s9104,Bad Email,not-an-email
+s9101,Repeated Number,s9105@example.test
+s9106,Repeated Email,S9101@EXAMPLE.TEST
+s9107,Too Few
