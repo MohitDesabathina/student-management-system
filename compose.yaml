@@ -1,0 +1,23 @@
+# The full profile's MySQL. Passwords come from .env, which setup or `run full` writes once.
+name: sms
+services:
+  mysql:
+    image: mysql:8.4.13@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
+    ports:
+      - "127.0.0.1:3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?run setup first}
+      MYSQL_DATABASE: sms
+      MYSQL_USER: sms
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?run setup first}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./compose/test-database.sql:/docker-entrypoint-initdb.d/test-database.sql:ro
+    healthcheck:
+      # Over TCP, so the temporary server of the first start does not count as ready.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+volumes:
+  mysql-data:
