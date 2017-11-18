@@ -1,0 +1,12 @@
+$ java -Dbench.jfr=true -cp target/test-classes;target/classes;target/lib/* sms.bench.LoadTool hot 1
+throughput: 666 requests/s
+mean latency: 74.0 ms
+kind of wait                     events   ms per request   longest ms
+1 free pool connection             1986            55.07        200.6
+2 H2 row lock                     13207            10.57         28.6
+3 H2 internal locks                1111             0.64         25.7
+4 FileWrite in the request         1912             0.16         23.8
+5 other                             117             0.07         13.9
+run 1: n=2000 p50=63 p95=180 p99=274 max=449 (ms)
+hot all runs: n=2000 p50=63 p95=180 p99=274 max=449 (ms) statuses={303=2000}
+exit code: 0

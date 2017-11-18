@@ -1,0 +1,12 @@
+$ java  -cp target/test-classes;target/classes;target/lib/* sms.bench.LoadTool sections 3
+page characters: 42717
+throughput: 1120 requests/s
+run 1: n=2000 p50=35 p95=98 p99=218 max=339 (ms)
+page characters: 42717
+throughput: 1264 requests/s
+run 2: n=2000 p50=21 p95=117 p99=247 max=816 (ms)
+page characters: 42717
+throughput: 1180 requests/s
+run 3: n=2000 p50=27 p95=124 p99=193 max=358 (ms)
+sections all runs: n=6000 p50=27 p95=114 p99=232 max=816 (ms) statuses={200=6000}
+exit code: 0

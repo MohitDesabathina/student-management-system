@@ -1,0 +1,13 @@
+$ java -Dbench.jfr=true -cp target/test-classes;target/classes;target/lib/* sms.bench.LoadTool spread 1
+throughput: 815 requests/s
+mean latency: 60.4 ms
+kind of wait                     events   ms per request   longest ms
+1 free pool connection             2131            37.33        188.4
+2 H2 row lock                       105             0.28         47.5
+3 H2 internal locks                3154             7.31         49.8
+4 FileRead in the request             4             0.08         50.1
+4 FileWrite in the request          383             0.05          3.2
+5 other                             624             0.27         20.7
+run 1: n=2000 p50=45 p95=168 p99=269 max=509 (ms)
+spread all runs: n=2000 p50=45 p95=168 p99=269 max=509 (ms) statuses={303=2000}
+exit code: 0

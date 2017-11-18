@@ -1,0 +1,6 @@
+$ ./verify.bat fast   (5 times, dependencies cached)
+run 1: 50.2 s, exit 0, [INFO] Tests run: 169, Failures: 0, Errors: 0, Skipped: 0
+run 2: 45.0 s, exit 0, [INFO] Tests run: 169, Failures: 0, Errors: 0, Skipped: 0
+run 3: 43.9 s, exit 0, [INFO] Tests run: 169, Failures: 0, Errors: 0, Skipped: 0
+run 4: 46.9 s, exit 0, [INFO] Tests run: 169, Failures: 0, Errors: 0, Skipped: 0
+run 5: 45.8 s, exit 0, [INFO] Tests run: 169, Failures: 0, Errors: 0, Skipped: 0

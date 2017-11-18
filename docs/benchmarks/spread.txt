@@ -1,0 +1,9 @@
+$ java  -cp target/test-classes;target/classes;target/lib/* sms.bench.LoadTool spread 3
+throughput: 809 requests/s
+run 1: n=2000 p50=46 p95=168 p99=279 max=542 (ms)
+throughput: 847 requests/s
+run 2: n=2000 p50=40 p95=161 p99=273 max=658 (ms)
+throughput: 709 requests/s
+run 3: n=2000 p50=54 p95=181 p99=290 max=576 (ms)
+spread all runs: n=6000 p50=47 p95=171 p99=281 max=658 (ms) statuses={303=6000}
+exit code: 0

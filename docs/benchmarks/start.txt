@@ -1,0 +1,23 @@
+$ java -cp target/test-classes;target/classes;target/lib/* sms.bench.LoadTool start 20 
+run 1: n=1 p50=1440 p95=1440 p99=1440 max=1440 (ms)
+run 2: n=1 p50=1350 p95=1350 p99=1350 max=1350 (ms)
+run 3: n=1 p50=1392 p95=1392 p99=1392 max=1392 (ms)
+run 4: n=1 p50=1407 p95=1407 p99=1407 max=1407 (ms)
+run 5: n=1 p50=1373 p95=1373 p99=1373 max=1373 (ms)
+run 6: n=1 p50=1379 p95=1379 p99=1379 max=1379 (ms)
+run 7: n=1 p50=1348 p95=1348 p99=1348 max=1348 (ms)
+run 8: n=1 p50=1321 p95=1321 p99=1321 max=1321 (ms)
+run 9: n=1 p50=1374 p95=1374 p99=1374 max=1374 (ms)
+run 10: n=1 p50=1351 p95=1351 p99=1351 max=1351 (ms)
+run 11: n=1 p50=1363 p95=1363 p99=1363 max=1363 (ms)
+run 12: n=1 p50=1375 p95=1375 p99=1375 max=1375 (ms)
+run 13: n=1 p50=1315 p95=1315 p99=1315 max=1315 (ms)
+run 14: n=1 p50=1360 p95=1360 p99=1360 max=1360 (ms)
+run 15: n=1 p50=1373 p95=1373 p99=1373 max=1373 (ms)
+run 16: n=1 p50=1347 p95=1347 p99=1347 max=1347 (ms)
+run 17: n=1 p50=1354 p95=1354 p99=1354 max=1354 (ms)
+run 18: n=1 p50=1461 p95=1461 p99=1461 max=1461 (ms)
+run 19: n=1 p50=1323 p95=1323 p99=1323 max=1323 (ms)
+run 20: n=1 p50=1353 p95=1353 p99=1353 max=1353 (ms)
+start all runs: n=20 p50=1360 p95=1440 p99=1461 max=1461 (ms) statuses={200=20}
+exit code: 0
