@@ -1,6 +1,6 @@
 # Student Management System
 
-A local enrolment app built so a section seat is not sold twice. [STATUS.md](STATUS.md) says what has been run and what has not; [SPEC.md](SPEC.md) is the plan.
+This local enrolment application prevents two students from claiming the same seat. See [the specification](SPEC.md) for enrolment rules and [test coverage](STATUS.md) for platform limits.
 
 [BENCHMARK.md](BENCHMARK.md) compares the features with openSIS and Gibbon.
 
@@ -47,7 +47,7 @@ Stop the app before running `setup` or `verify full` again; both refuse while it
 `run.bat full` or `./run.sh full` runs the app on MySQL.
 
 - With `SMS_DB_URL` (for example `jdbc:mysql://127.0.0.1:3306/sms`), `SMS_DB_USER` and `SMS_DB_PASSWORD` set, it uses that server. It creates and seeds the tables if the database is empty; its logins go to `.runtime/demo-logins-full.txt`.
-- Without them it needs Docker: it writes passwords to `.env` once and starts the MySQL in `compose.yaml`. This Docker path has **not been run**; no Docker was available.
+- Without them it needs Docker: it writes passwords to `.env` once and starts the MySQL in `compose.yaml`. The Docker setup is **untested**.
 
 The Mac scripts have been run only in Git Bash on Windows, not on a Mac.
 
