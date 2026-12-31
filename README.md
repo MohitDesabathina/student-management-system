@@ -2,7 +2,11 @@
 
 Two students request the last seat at the same time. This Java application locks the relevant rows and rechecks capacity inside the transaction. The concurrency tests exercise competing enrollment requests.
 
-[Implementation](src/main/java/sms/db/Tx.java) · [Tests](src/test/java/sms/service/Concurrency.java) · [Specification](SPEC.md) · [Screenshot](docs/screenshot.png)
+[Implementation](src/main/java/sms/db/Tx.java) · [Tests](src/test/java/sms/service/Concurrency.java) · [Specification](SPEC.md) · [Screenshot](docs/screenshot.png) · [CI runs](https://github.com/MohitDesabathina/student-management-system/actions/workflows/ci.yml)
+
+[Regression test](https://github.com/MohitDesabathina/student-management-system/blob/e6506232185744cd181778d7c237f9f02ea9932f/src/test/java/sms/service/Concurrency.java#L120) · In each of 100 rounds, 32 students compete for the last seat. Exactly one should succeed.
+
+> **Project history.** Published on GitHub in December 2026. The commit history includes reconstructed milestones. [Development notes](STATUS.md) explain the dates and the scope of the tests.
 
 See [the specification](SPEC.md) for enrollment rules and [test coverage](STATUS.md) for platform limits.
 
@@ -60,7 +64,3 @@ The Mac scripts have been run only in Git Bash on Windows, not on a Mac.
 `verify.bat fast` or `./verify.sh fast` runs the unit and concurrency tests on H2. `full` adds packaging, smoke tests on the built jar, and the MySQL tests when `MYSQL_TEST_URL` (a database ending in `_test`), `MYSQL_TEST_USER` and `MYSQL_TEST_PASSWORD` are set, or Docker is running. Otherwise its last line says `MYSQL: NOT RUN`.
 
 Measured performance is in STATUS.md, with the raw output in `docs/benchmarks/`. The load tool is `src/test/java/sms/bench/LoadTool.java`; its runs have no warm-up.
-
-## Project history
-
-Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.

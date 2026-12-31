@@ -1,4 +1,14 @@
-> **Historical development log.** Checkpoints, pending tasks and artifact paths refer to the local builds described below. Files mentioned here may be absent from this checkout. See the [README](README.md) for usage instructions and notes on reconstructed dates.
+# Development notes
+
+GitHub records December 30, 2026 (UTC) as the creation date of this repository. Earlier commit dates include reconstructed milestones and cannot establish the original development timeline. For example, the [version of SPEC.md recorded on 2017-01-09](https://github.com/MohitDesabathina/student-management-system/blob/ff647ad8bebe28908d755486e9a0c4820f4b95ad/SPEC.md) contains a reference to 2026-12-27.
+
+An [earlier edit](https://github.com/MohitDesabathina/student-management-system/commit/b1afff6fe6c7313abc0ff40d48b36d3e06339f9a) removed the portfolio approval and version-check dates from the specification. Those dates refer to the portfolio review.
+
+OpenAI Codex assisted with documentation and CI configuration. See the [workflow](.github/workflows/ci.yml) for the checks it runs and [GitHub Actions](https://github.com/MohitDesabathina/student-management-system/actions/workflows/ci.yml) for results by commit. The [benchmark notes](BENCHMARK.md) describe the available measurements.
+
+## Historical log
+
+The entries below retain the original build notes. Pending tasks, local paths and packaging results reflect those runs. Some referenced files are outside this repository. Follow the [README](README.md) for current instructions.
 
 # Status: 01 Student Management System
 
