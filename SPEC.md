@@ -1,8 +1,6 @@
 # Student Management System specification
 
-Status: approved on 2026-12-27 under the portfolio approval
 Tier: S
-Folder: `2017/01-student-management-system`. Versions checked 2026-12-27.
 
 ## Problem and users
 
