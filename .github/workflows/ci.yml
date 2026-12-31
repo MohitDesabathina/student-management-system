@@ -27,3 +27,22 @@ jobs:
           java-version: '21'
       - run: mkdir -p .runtime
       - run: mvn -B -ntp -DfailIfNoTests=true test
+      - name: Report release dates for the tested manifests
+        shell: bash
+        run: |
+          # Keep release dates tied to the exact Git blob reviewed here.
+          if [[ "$(git rev-parse HEAD:pom.xml)" == "89d6df2ea45e22fc65a4a4f4cdc2955a0e89be88" ]]; then
+            cat <<'RELEASES' >> "$GITHUB_STEP_SUMMARY"
+          ### [pom.xml](https://github.com/MohitDesabathina/student-management-system/blob/4a110f0277f78526cfcd4545da8342f3c1d863c8/pom.xml) · selected build inputs
+
+          The manifest appears in the reconstructed history on 2017-01-20, before the upstream records below.
+
+          | Declared version | Date (UTC) | Source |
+          | --- | --- | --- |
+          | [JUnit 6.1.3](https://github.com/MohitDesabathina/student-management-system/blob/4a110f0277f78526cfcd4545da8342f3c1d863c8/pom.xml#L16) | [2026-08-07](https://github.com/junit-team/junit-framework/releases/tag/r6.1.3) | GitHub release |
+
+          RELEASES
+          else
+            echo "pom.xml changed. Skipping the previous release comparison."
+          fi
+          if [[ -s "$GITHUB_STEP_SUMMARY" ]]; then cat "$GITHUB_STEP_SUMMARY"; fi
