@@ -1,6 +1,10 @@
 # Student Management System
 
-This local enrolment application prevents two students from claiming the same seat. See [the specification](SPEC.md) for enrolment rules and [test coverage](STATUS.md) for platform limits.
+Two students request the last seat at the same time. This Java application locks the relevant rows and rechecks capacity inside the transaction. The concurrency tests exercise competing enrollment requests.
+
+[Implementation](src/main/java/sms/db/Tx.java) · [Tests](src/test/java/sms/service/Concurrency.java) · [Specification](SPEC.md) · [Screenshot](docs/screenshot.png)
+
+See [the specification](SPEC.md) for enrollment rules and [test coverage](STATUS.md) for platform limits.
 
 [BENCHMARK.md](BENCHMARK.md) compares the features with openSIS and Gibbon.
 
@@ -8,7 +12,7 @@ This local enrolment application prevents two students from claiming the same se
 
 ## Run it
 
-On the Sections page, search by course code, title, term or instructor. Words can be in any order. Choose Seats available for open terms with seats, ordered by fewest remaining. The summary covers all text matches before the view filter. A last-seat label is a snapshot. Prerequisites and capacity are rechecked when you submit. Students can show their own enrolments and instructors can find their own teaching assignments. Reset clears the query. The address is bookmarkable, so avoid putting private data into search.
+On the Sections page, search by course code, title, term or instructor. Words can be in any order. Choose Seats available for open terms with seats, ordered by fewest remaining. The summary covers all text matches before the view filter. A last-seat label is a snapshot. Prerequisites and capacity are rechecked when you submit. Students can show their own enrollments and instructors can find their own teaching assignments. Reset clears the query. The address is bookmarkable, so avoid putting private data into search.
 
 Needs JDK 21 (`JAVA_HOME` or `PATH`). The first setup needs a network; after that the app runs offline.
 
@@ -21,11 +25,11 @@ Open http://127.0.0.1:7070 and press Ctrl+C to stop (on Windows, answer Y if ask
 
 ## What it does
 
-- Students enrol in and drop sections, with capacity, prerequisite, duplicate-course and closed-term rules. Row locks with retry keep the seat count right under load.
+- Students enroll in and drop sections, with capacity, prerequisite, duplicate-course and closed-term rules. Row locks with retry keep the seat count right under load.
 - Every section has a code such as CS101-02 and a named instructor. The list shows what each course requires, and tells a student when a section is full.
 - Instructors see the rosters of their own sections and enter or correct grades. A form loaded before someone else's change is rejected.
 - Transcripts show each term, in-progress courses, term GPA and cumulative GPA.
-- The administrator enrols a student by student number or drops any student, looks a student up to read the transcript, changes capacity, imports students from CSV and reads the audit log.
+- The administrator enrolls a student by student number or drops any student, looks a student up to read the transcript, changes capacity, imports students from CSV and reads the audit log.
 - Every change is confirmed by a message that names what changed. The audit log names the student number, section code and term, for refused changes too.
 - Every page says who is signed in. A session ends after 30 idle minutes.
 - Sign-in ignores the case of the username.
@@ -40,7 +44,7 @@ The app writes warnings to the terminal: each retry after a deadlock or lock tim
 
 On MySQL the app gives up on a server that stops answering (3 s to connect, 10 s for an answer) and shows a 503.
 
-Stop the app before running `setup` or `verify full` again; both refuse while it runs from this folder. Data made by an older build (schema version 1 or 2) is not converted: delete `.runtime/data` (on MySQL, the database) and run `setup`.
+Stop the app before running `setup` or `verify full` again; both refuse while it runs from this folder. Data made by an older build (schema version 1 or 2) is not converted: preserve the original data and run `setup` in a fresh directory with an empty, dedicated database.
 
 ## Full profile (MySQL 8.4)
 
@@ -56,3 +60,7 @@ The Mac scripts have been run only in Git Bash on Windows, not on a Mac.
 `verify.bat fast` or `./verify.sh fast` runs the unit and concurrency tests on H2. `full` adds packaging, smoke tests on the built jar, and the MySQL tests when `MYSQL_TEST_URL` (a database ending in `_test`), `MYSQL_TEST_USER` and `MYSQL_TEST_PASSWORD` are set, or Docker is running. Otherwise its last line says `MYSQL: NOT RUN`.
 
 Measured performance is in STATUS.md, with the raw output in `docs/benchmarks/`. The load tool is `src/test/java/sms/bench/LoadTool.java`; its runs have no warm-up.
+
+## Project history
+
+Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.

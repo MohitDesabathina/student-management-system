@@ -1,3 +1,5 @@
+> **Historical development log.** Checkpoints, pending tasks and artifact paths refer to the local builds described below. Files mentioned here may be absent from this checkout. See the [README](README.md) for usage instructions and notes on reconstructed dates.
+
 # Status: 01 Student Management System
 
 State: **final verification PASS**. The exact final working tree passed clean setup, clean-copy full verification and main-copy full verification with real MySQL 8.4. The independent static audit scored **4.88/5, PASS**; its documentation and screenshot findings are addressed.

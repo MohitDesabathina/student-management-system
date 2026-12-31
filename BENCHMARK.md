@@ -1,4 +1,6 @@
-# Feature benchmark: Student Management System
+# Student Management System feature comparison
+
+For measured performance, see the [load and startup logs](docs/benchmarks/) and [run notes](STATUS.md). The feature comparison below is a documentation review.
 
 Compared on 2026-12-27 with openSIS (Community Edition 9.3 on [GitHub](https://github.com/OS4ED/openSIS-Classic); hosted editions and help pages carry no version) and Gibbon ([v30.0.03](https://github.com/GibbonEdu/core/releases/latest)). Neither product was installed or run: their cells report what their own pages say. Where the official docs were silent, a cell links the project's forum and says so. "Not found" means the linked page does not state it, not that the product lacks it.
 
